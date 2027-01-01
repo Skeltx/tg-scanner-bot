@@ -1,0 +1,9 @@
+.git
+.env
+.venv
+tests
+.superpowers
+__pycache__
+.pytest_cache
+.github
+*.egg-info

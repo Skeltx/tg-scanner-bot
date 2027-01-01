@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tg-scanner-bot"
+version = "0.1.0"
+description = "Telegram bot: scans document photos into a clean PDF and recognized text (DOCX/TXT)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Skeltx" }]
+keywords = ["telegram", "bot", "scanner", "ocr", "tesseract", "pdf"]
+requires-python = ">=3.11"
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "aiogram>=3.13,<3.34",
+    "opencv-python-headless>=4.9",
+    "numpy>=1.26",
+    "Pillow>=10.0",
+    "pillow-heif>=0.16",
+    "pytesseract>=0.3.10",
+    "python-docx>=1.1",
+    "img2pdf>=0.5",
+    "python-dotenv>=1.0",
+    "tzdata>=2024.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://github.com/Skeltx/tg-scanner-bot"
+Issues = "https://github.com/Skeltx/tg-scanner-bot/issues"
+
+[tool.setuptools.packages.find]
+include = ["bot*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

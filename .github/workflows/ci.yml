@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-rus tesseract-ocr-osd fonts-dejavu-core
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t tg-scanner-bot .
+      - run: docker run --rm tg-scanner-bot tesseract --list-langs
+      - run: docker run --rm tg-scanner-bot python -c "import bot.scan, bot.ocr, bot.handlers, bot.__main__"

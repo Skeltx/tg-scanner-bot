@@ -1,0 +1,14 @@
+[Unit]
+Description=Telegram Scanner Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=scanner
+WorkingDirectory=/opt/tg-scanner-bot
+EnvironmentFile=/opt/tg-scanner-bot/.env
+ExecStart=/opt/tg-scanner-bot/.venv/bin/python -m bot
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
