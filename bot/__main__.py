@@ -4,6 +4,7 @@ import asyncio
 import logging
 
 from aiogram import Bot, Dispatcher
+from aiogram.client.session.aiohttp import AiohttpSession
 from dotenv import load_dotenv
 
 from bot.config import load_settings
@@ -17,7 +18,8 @@ async def main() -> None:
     )
     load_dotenv()
     settings = load_settings()
-    bot = Bot(token=settings.bot_token)
+    session = AiohttpSession(proxy=settings.proxy_url) if settings.proxy_url else None
+    bot = Bot(token=settings.bot_token, session=session)
     app = ScannerBot(bot, settings)
     dispatcher = Dispatcher()
     dispatcher.include_router(app.router)

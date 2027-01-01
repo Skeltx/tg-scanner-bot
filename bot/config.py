@@ -15,6 +15,7 @@ class Settings:
     min_ocr_confidence: float = 60.0
     min_ocr_chars: int = 10
     timezone: str = "Europe/Moscow"
+    proxy_url: str | None = None
 
 
 def load_settings(env: Mapping[str, str] | None = None) -> Settings:
@@ -27,6 +28,7 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
 
     raw_ids = env.get("ALLOWED_USER_IDS", "")
     allowed = frozenset(int(part) for part in raw_ids.split(",") if part.strip())
+    proxy_url = env.get("PROXY_URL", "").strip() or None
 
     return Settings(
         bot_token=token,
@@ -37,4 +39,5 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
         min_ocr_confidence=float(env.get("MIN_OCR_CONFIDENCE", "60.0")),
         min_ocr_chars=int(env.get("MIN_OCR_CHARS", "10")),
         timezone=env.get("TZ", "Europe/Moscow"),
+        proxy_url=proxy_url,
     )
