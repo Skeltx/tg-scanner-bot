@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import io
 import logging
+import time
 from datetime import datetime
 from pathlib import Path
 from typing import Sequence
@@ -69,6 +70,7 @@ class ScannerBot:
             return
 
         async with lock:
+            started = time.monotonic()
             await self.bot.send_message(chat_id, texts.status_processing(len(file_ids)))
             try:
                 photos: list[bytes] = []
@@ -84,6 +86,16 @@ class ScannerBot:
                     texts.done_caption(result.pages, result.char_count)
                     if result.recognized
                     else texts.no_text_caption(result.pages)
+                )
+                log.info(
+                    "Processed chat_id=%s pages=%s recognized=%s chars=%s pdf_bytes=%s in %.2fs: %s",
+                    chat_id,
+                    result.pages,
+                    result.recognized,
+                    result.char_count,
+                    len(result.pdf_bytes),
+                    time.monotonic() - started,
+                    pdf_name,
                 )
                 await self.bot.send_document(
                     chat_id,
